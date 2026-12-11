@@ -1,0 +1,9 @@
+# Estratégia de contratos e automação
+
+1. **Observado:** inventariar status, Content-Type, campos, tipos, envelope, respostas vazias e persistência em ambiente controlado. Separar status explícitos de conversão MVC e restrições efetivas do PostgreSQL. Manter POST 200 na comparação da versão atual; 201 é proposta.
+2. **Desejado:** decidir obrigatoriedade, null, PUT, limites, normalização, acesso e erros. Distinguir lacunas e comportamentos a corrigir. Preservar referências de evidência e não formalizar uma falha como contrato.
+3. **Aprovado:** escrever OpenAPI quando houver autorização e oráculos definidos. Rastrear operação e schema para requisitos, casos e evidências. Recuperar o YAML histórico e sua baseline antes de compará-lo; validar parse, versão e referências locais, media types, schemas, exemplos, respostas e consistência de controller/banco. Sem YAML definitivo nesta fase.
+
+O teste existente usa JUnit Jupiter, versão 6.0.3 gerenciada pelo BOM Boot 4.1.1; avaliar API compatível em vez de assumir JUnit 5. Mockito 5.23.0 é a versão gerenciada, sem uso atual. SpringBootTest foi encontrado. Confirmar disponibilização dos módulos de teste MVC no classpath antes de escolher MockMvc, pois Boot 4 modulariza o suporte. HTTP real em loopback caracteriza binding, status e serialização. JDBC e PostgreSQL descartável verificam constraints, JPQL, collations e estado persistido. Nenhum validador OpenAPI foi identificado no POM. Avaliar ferramenta separadamente, sem instalar ou adicionar dependências. Não usar teste de mock como evidência de execução da consulta SQL real.
+
+Segurança futura: checar credencial versionada sem validar o valor, mensagens de erro, alcance do binding e ausência de efeitos de mutações rejeitadas. O JPQL usa parâmetros vinculados. Acesso e CORS dependem do perfil de exposição aprovado. Não executar testes ofensivos externos.

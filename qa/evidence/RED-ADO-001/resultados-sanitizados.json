@@ -1,0 +1,222 @@
+{
+  "baseline": "a03a81ade30ef3201bb24060185139e187a04e46",
+  "testeSha256": "db385d7db9f83f29dda7e16f3986aeabdd06f570b7ff06883769269b02afaeea",
+  "ambiente": {
+    "profile": "qa",
+    "container": "qa-ado-red-sessao-6",
+    "provaTCP": "qa_ado_red_sessao-6|qa_ado_red_sessao-6|public|170011|UTF8",
+    "binding": "127.0.0.1:porta-12",
+    "armazenamento": "tmpfs"
+  },
+  "contexto": {
+    "duracaoMaven": "52.996 s",
+    "executados": 1,
+    "aprovados": 1,
+    "metodo": "contextLoads",
+    "exit": 0
+  },
+  "red": {
+    "aprovados": 5,
+    "exit": 1,
+    "ignorados": 0,
+    "duracaoMaven": "20.660 s",
+    "executados": 16,
+    "erros": 0,
+    "reprovados": 11,
+    "descobertos": 16
+  },
+  "variantes": [
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F01",
+      "rota": "/animais/filtro",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[1, 2, 3, 4, 5, 6, 7, 8]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F02",
+      "rota": "/animais/filtro?especie=Cachorro",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[9, 10, 11, 12]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F03",
+      "rota": "/animais/filtro?porte=Medio",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[17, 18, 21, 22]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F04-true",
+      "rota": "/animais/filtro?adotado=true",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[25, 27, 29, 31]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F04-false",
+      "rota": "/animais/filtro?adotado=false",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[34, 36, 38, 40]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F05",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio",
+      "httpEsperado": 200,
+      "http": 200,
+      "idsEsperados": "[41, 42]",
+      "idsObservados": "[41, 42]",
+      "integridade": true,
+      "resultado": "PASS",
+      "sqlstate": null
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F06-true",
+      "rota": "/animais/filtro?especie=Cachorro&adotado=true",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[49, 51]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F06-false",
+      "rota": "/animais/filtro?especie=Cachorro&adotado=false",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[58, 60]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F07-true",
+      "rota": "/animais/filtro?porte=Medio&adotado=true",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[65, 69]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F07-false",
+      "rota": "/animais/filtro?porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[74, 78]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F08-true",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=true",
+      "httpEsperado": 200,
+      "http": 200,
+      "idsEsperados": "[81]",
+      "idsObservados": "[81]",
+      "integridade": true,
+      "resultado": "PASS",
+      "sqlstate": null
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F08-false",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "http": 200,
+      "idsEsperados": "[90]",
+      "idsObservados": "[90]",
+      "integridade": true,
+      "resultado": "PASS",
+      "sqlstate": null
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N01",
+      "rota": "/animais/filtro?especie=Inexistente",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N02",
+      "rota": "/animais/filtro?porte=Inexistente",
+      "httpEsperado": 200,
+      "http": 500,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "FAIL",
+      "sqlstate": "42883"
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N03",
+      "rota": "/animais/filtro?especie=Inexistente&porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "http": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "PASS",
+      "sqlstate": null
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N04",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Inexistente&adotado=true",
+      "httpEsperado": 200,
+      "http": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "resultado": "PASS",
+      "sqlstate": null
+    }
+  ]
+}

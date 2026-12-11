@@ -1,0 +1,163 @@
+{
+  "id": "AUTO-ADO-001",
+  "baseline": "a03a81ade30ef3201bb24060185139e187a04e46",
+  "parecer": "GO",
+  "execucoes": [
+    {
+      "run": "sessao-8",
+      "image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+      "postgresql": "17.11",
+      "binding": "127.0.0.1:porta-14",
+      "java": "javac 21.0.11",
+      "mavenExit": 0,
+      "filtersVerified": 16,
+      "sqlstate42883": 0,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "run": "sessao-9",
+      "image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+      "postgresql": "17.11",
+      "binding": "127.0.0.1:porta-15",
+      "java": "javac 21.0.11",
+      "mavenExit": 0,
+      "filtersVerified": 16,
+      "sqlstate42883": 0,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "run": "sessao-10",
+      "image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+      "postgresql": "17.11",
+      "binding": "127.0.0.1:porta-16",
+      "java": "javac 21.0.11",
+      "mavenExit": 0,
+      "filtersVerified": 16,
+      "sqlstate42883": 0,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  ],
+  "wrapperCacheVazio": {
+    "run": "sessao-11",
+    "image": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+    "postgresql": "17.11",
+    "binding": "127.0.0.1:porta-17",
+    "java": "javac 21.0.11",
+    "mavenExit": 0,
+    "filtersVerified": 16,
+    "sqlstate42883": 0,
+    "suites": [
+      {
+        "class": "ApiAdocaoAnimaisApplicationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "FiltrosRedTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "falhasControladas": [
+    {
+      "cleanup": "nenhum container criado",
+      "exit": 1,
+      "signal": "Docker falhou na operação info",
+      "id": "AUTO-INF-02",
+      "check": "daemon"
+    },
+    {
+      "cleanup": "container e cópia removidos",
+      "exit": 1,
+      "signal": "Identidade SQL divergente",
+      "id": "AUTO-INF-05",
+      "check": "identity"
+    },
+    {
+      "cleanup": "container e cópia removidos",
+      "exit": 1,
+      "signal": "Timeout de disponibilidade",
+      "id": "AUTO-INF-06",
+      "check": "timeout"
+    },
+    {
+      "cleanup": "container e cópia removidos",
+      "exit": 27,
+      "signal": "Maven exit 27",
+      "id": "AUTO-INF-07/08/09",
+      "check": "maven-fail"
+    }
+  ],
+  "direto": {
+    "filtros": 1,
+    "poolIniciado": false,
+    "motivo": "effective schema mode",
+    "contextLoads": 1
+  },
+  "hashes": {
+    "src/test/java/br/unipar/backend/apiadocaoanimais/FiltrosRedTest.java": "db385d7db9f83f29dda7e16f3986aeabdd06f570b7ff06883769269b02afaeea",
+    "qa/evidence/RED-ADO-001/resultados-sanitizados.json": "38e4c0123035025d207911729d4fd1b8bf799cf55c762309b62366c6a6bf40a7",
+    "qa/evidence/EXEC-ADO-001/resultados-sanitizados.json": "540c4a551ee91f9d52474be81f2f242cab77d1a6d896720fe2c63ccdfac00838",
+    "qa/evidence/INV-ADO-001/diagnostico-sanitizado.json": "c5b96c6a9508e4a7e41337bfab651ee6dd0996615a7e2d3f00216adbd8561edc",
+    "src/main/java/br/unipar/backend/apiadocaoanimais/repository/AnimalRepository.java": "0113d2309cb3ff4231bec9f85ccae41a2bc1d989ebfbcaf923c0dcf61c5d5d29",
+    "qa/evidence/GREEN-ADO-001/resultados-sanitizados.json": "4db2e46d1a88adaa839777d4248bb614ee9a8e9103c73d2b95fbfafb9b0abb88",
+    "qa/evidence/EXEC-ADO-002/resultados-sanitizados.json": "a9a28601ee56bded478f511ab00028077444d81e8fb6d2f4b0d9f891b7e7df06",
+    "qa/Run-Tests.ps1": "c0ed48ec0f93a19b453bebc428f76be8eb599aa77a550bf2002a9110d81104c8",
+    "src/test/java/br/unipar/backend/apiadocaoanimais/QaDatasourceGuard.java": "844383669fb28a854e5fedace555f6f686137d5573fae102a606c6795ed60271",
+    "src/test/resources/META-INF/spring.factories": "b92f4a0622369b170bde26a36cdb8be2d317ebc2fbd8c13a5331afc360bc7ffc",
+    "src/main/resources/application.properties": "22e417f0dcd0bc82d27be0a6c5db5fecfadc7e30f2616044a398f595a0b91c29",
+    ".gitignore": "4c51dd8c2978f002f07eeb47face4077726fc6f4f7731438248693045927bdf3",
+    "pom.xml": "9529f7ad737e487a7af8ed21cb9f31ac0d3407dd0f089d961cef4176ce13645d",
+    "src/test/java/br/unipar/backend/apiadocaoanimais/ApiAdocaoAnimaisApplicationTests.java": "e8fb9d5695abb64aa2f78ff44575cd4985a1db01b5ab430ba58d05434995c6b0"
+  }
+}

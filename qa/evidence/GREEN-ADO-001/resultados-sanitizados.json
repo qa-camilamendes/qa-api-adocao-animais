@@ -1,0 +1,333 @@
+{
+  "baseline": "a03a81ade30ef3201bb24060185139e187a04e46",
+  "ambiente": {
+    "profile": "qa",
+    "container": "qa-ado-green-sessao-7",
+    "provaTCP": "qa_ado_red_sessao-7|qa_ado_red_sessao-7|public|170011|UTF8",
+    "binding": "127.0.0.1:porta-13",
+    "armazenamento": "tmpfs"
+  },
+  "suíte": {
+    "duracao": "27.834 s",
+    "falhas": 0,
+    "erros": 0,
+    "aprovados": 17,
+    "ignorados": 0,
+    "filtros": "4.932",
+    "exitMaven": 0,
+    "descobertos": 17,
+    "executados": 17,
+    "contextLoads": "11.839"
+  },
+  "sqlstate42883": 0,
+  "vinculosBinarios": 0,
+  "hashes": {
+    "src/test/java/br/unipar/backend/apiadocaoanimais/FiltrosRedTest.java": "db385d7db9f83f29dda7e16f3986aeabdd06f570b7ff06883769269b02afaeea",
+    "qa/evidence/RED-ADO-001/resultados-sanitizados.json": "38e4c0123035025d207911729d4fd1b8bf799cf55c762309b62366c6a6bf40a7",
+    "qa/evidence/EXEC-ADO-001/resultados-sanitizados.json": "540c4a551ee91f9d52474be81f2f242cab77d1a6d896720fe2c63ccdfac00838",
+    "qa/evidence/INV-ADO-001/diagnostico-sanitizado.json": "c5b96c6a9508e4a7e41337bfab651ee6dd0996615a7e2d3f00216adbd8561edc",
+    "src/main/java/br/unipar/backend/apiadocaoanimais/repository/AnimalRepository.java": "0113d2309cb3ff4231bec9f85ccae41a2bc1d989ebfbcaf923c0dcf61c5d5d29"
+  },
+  "repositoryAntes": "bbac30c6741e7a7f5d325d025551273b001d2257d0abe7acef3b8e989bf68611",
+  "variantes": [
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F01",
+      "rota": "/animais/filtro",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[1, 2, 3, 4, 5, 6, 7, 8]",
+      "idsObservados": "[1, 2, 3, 4, 5, 6, 7, 8]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where 1=1",
+      "binds": []
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F02",
+      "rota": "/animais/filtro?especie=Cachorro",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[9, 10, 11, 12]",
+      "idsObservados": "[9, 10, 11, 12]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?)",
+      "binds": [
+        "1:VARCHAR=Cachorro"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F03",
+      "rota": "/animais/filtro?porte=Medio",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[17, 18, 21, 22]",
+      "idsObservados": "[17, 18, 21, 22]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.porte)=lower(?)",
+      "binds": [
+        "1:VARCHAR=Medio"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F04-true",
+      "rota": "/animais/filtro?adotado=true",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[25, 27, 29, 31]",
+      "idsObservados": "[25, 27, 29, 31]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where a1_0.adotado=?",
+      "binds": [
+        "1:BOOLEAN=true"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F04-false",
+      "rota": "/animais/filtro?adotado=false",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[34, 36, 38, 40]",
+      "idsObservados": "[34, 36, 38, 40]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where a1_0.adotado=?",
+      "binds": [
+        "1:BOOLEAN=false"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F05",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio",
+      "httpEsperado": 200,
+      "redHttp": 200,
+      "redResultado": "PASS",
+      "redSqlstate": null,
+      "greenHttp": 200,
+      "idsEsperados": "[41, 42]",
+      "idsObservados": "[41, 42]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and lower(a1_0.porte)=lower(?)",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:VARCHAR=Medio"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F06-true",
+      "rota": "/animais/filtro?especie=Cachorro&adotado=true",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[49, 51]",
+      "idsObservados": "[49, 51]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:BOOLEAN=true"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F06-false",
+      "rota": "/animais/filtro?especie=Cachorro&adotado=false",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[58, 60]",
+      "idsObservados": "[58, 60]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:BOOLEAN=false"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F07-true",
+      "rota": "/animais/filtro?porte=Medio&adotado=true",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[65, 69]",
+      "idsObservados": "[65, 69]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Medio",
+        "2:BOOLEAN=true"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F07-false",
+      "rota": "/animais/filtro?porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[74, 78]",
+      "idsObservados": "[74, 78]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Medio",
+        "2:BOOLEAN=false"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F08-true",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=true",
+      "httpEsperado": 200,
+      "redHttp": 200,
+      "redResultado": "PASS",
+      "redSqlstate": null,
+      "greenHttp": 200,
+      "idsEsperados": "[81]",
+      "idsObservados": "[81]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:VARCHAR=Medio",
+        "3:BOOLEAN=true"
+      ]
+    },
+    {
+      "caso": "CT-ADO-016",
+      "variante": "F08-false",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "redHttp": 200,
+      "redResultado": "PASS",
+      "redSqlstate": null,
+      "greenHttp": 200,
+      "idsEsperados": "[90]",
+      "idsObservados": "[90]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:VARCHAR=Medio",
+        "3:BOOLEAN=false"
+      ]
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N01",
+      "rota": "/animais/filtro?especie=Inexistente",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?)",
+      "binds": [
+        "1:VARCHAR=Inexistente"
+      ]
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N02",
+      "rota": "/animais/filtro?porte=Inexistente",
+      "httpEsperado": 200,
+      "redHttp": 500,
+      "redResultado": "FAIL",
+      "redSqlstate": "42883",
+      "greenHttp": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.porte)=lower(?)",
+      "binds": [
+        "1:VARCHAR=Inexistente"
+      ]
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N03",
+      "rota": "/animais/filtro?especie=Inexistente&porte=Medio&adotado=false",
+      "httpEsperado": 200,
+      "redHttp": 200,
+      "redResultado": "PASS",
+      "redSqlstate": null,
+      "greenHttp": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Inexistente",
+        "2:VARCHAR=Medio",
+        "3:BOOLEAN=false"
+      ]
+    },
+    {
+      "caso": "CT-ADO-017",
+      "variante": "N04",
+      "rota": "/animais/filtro?especie=Cachorro&porte=Inexistente&adotado=true",
+      "httpEsperado": 200,
+      "redHttp": 200,
+      "redResultado": "PASS",
+      "redSqlstate": null,
+      "greenHttp": 200,
+      "idsEsperados": "[]",
+      "idsObservados": "[]",
+      "integridade": true,
+      "greenResultado": "PASS",
+      "sql": "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where lower(a1_0.especie)=lower(?) and lower(a1_0.porte)=lower(?) and a1_0.adotado=?",
+      "binds": [
+        "1:VARCHAR=Cachorro",
+        "2:VARCHAR=Inexistente",
+        "3:BOOLEAN=true"
+      ]
+    }
+  ]
+}

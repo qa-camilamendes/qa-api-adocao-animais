@@ -1,0 +1,242 @@
+{
+  "ambiente": {
+    "jarSha256": "B3ECD76C7D692C5096BF03AA937DEB5B83B45E39358465CB8A7A00389589727C",
+    "binding": "127.0.0.1:porta-10",
+    "container": "qa-ado-exec-sessao-5",
+    "provaTCP": "qa_ado_exec_sessao-5|test_ado_sessao-5|public|17.11|en_US.utf8|en_US.utf8|UTF8",
+    "boot": "4.1.1",
+    "jdk": "21.0.11",
+    "cache": "exclusivo preservado",
+    "armazenamento": "tmpfs"
+  },
+  "instancia": {
+    "port": "porta-11",
+    "ddl": "create",
+    "profile": "qa"
+  },
+  "consultas": [
+    {
+      "vinculos": [
+        "binding parameter (1:JAVA_OBJECT) <- [null]",
+        "binding parameter (2:JAVA_OBJECT) <- [null]",
+        "binding parameter (3:JAVA_OBJECT) <- [null]",
+        "binding parameter (4:JAVA_OBJECT) <- [null]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "sem filtros",
+      "corpo": "{\"timestamp\":\"2026-12-11T14:04:29.289Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [
+        "ERROR: function lower(bytea) does not exist",
+        "SQLSTATE 42883"
+      ],
+      "status": 500,
+      "query": ""
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:JAVA_OBJECT) <- [null]",
+        "binding parameter (2:JAVA_OBJECT) <- [null]",
+        "binding parameter (3:VARCHAR) <- [Medio]",
+        "binding parameter (4:VARCHAR) <- [Medio]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "especie ausente",
+      "corpo": "{\"timestamp\":\"2026-12-11T14:04:29.502Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [
+        "ERROR: function lower(bytea) does not exist",
+        "SQLSTATE 42883"
+      ],
+      "status": 500,
+      "query": "?porte=Medio"
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:VARCHAR) <- [Cachorro]",
+        "binding parameter (2:VARCHAR) <- [Cachorro]",
+        "binding parameter (3:JAVA_OBJECT) <- [null]",
+        "binding parameter (4:JAVA_OBJECT) <- [null]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "porte ausente",
+      "corpo": "{\"timestamp\":\"2026-12-11T14:04:29.554Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [
+        "ERROR: function lower(bytea) does not exist",
+        "SQLSTATE 42883"
+      ],
+      "status": 500,
+      "query": "?especie=Cachorro"
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:VARCHAR) <- [Cachorro]",
+        "binding parameter (2:VARCHAR) <- [Cachorro]",
+        "binding parameter (3:VARCHAR) <- [Medio]",
+        "binding parameter (4:VARCHAR) <- [Medio]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "ambos presentes, booleano ausente",
+      "corpo": "[{\"id\":1,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}]",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [],
+      "status": 200,
+      "query": "?especie=Cachorro&porte=Medio"
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:JAVA_OBJECT) <- [null]",
+        "binding parameter (2:JAVA_OBJECT) <- [null]",
+        "binding parameter (3:JAVA_OBJECT) <- [null]",
+        "binding parameter (4:JAVA_OBJECT) <- [null]",
+        "binding parameter (5:BOOLEAN) <- [false]",
+        "binding parameter (6:BOOLEAN) <- [false]"
+      ],
+      "variante": "booleano presente, textos ausentes",
+      "corpo": "{\"timestamp\":\"2026-12-11T14:04:29.627Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [
+        "ERROR: function lower(bytea) does not exist",
+        "SQLSTATE 42883"
+      ],
+      "status": 500,
+      "query": "?adotado=false"
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:VARCHAR) <- []",
+        "binding parameter (2:VARCHAR) <- []",
+        "binding parameter (3:VARCHAR) <- [Medio]",
+        "binding parameter (4:VARCHAR) <- [Medio]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "especie vazia presente",
+      "corpo": "[]",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [],
+      "status": 200,
+      "query": "?especie=&porte=Medio"
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:VARCHAR) <- [Cachorro]",
+        "binding parameter (2:VARCHAR) <- [Cachorro]",
+        "binding parameter (3:VARCHAR) <- []",
+        "binding parameter (4:VARCHAR) <- []",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "porte vazio presente",
+      "corpo": "[]",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [],
+      "status": 200,
+      "query": "?especie=Cachorro&porte="
+    },
+    {
+      "vinculos": [
+        "binding parameter (1:VARCHAR) <- [null]",
+        "binding parameter (2:VARCHAR) <- [null]",
+        "binding parameter (3:VARCHAR) <- [Medio]",
+        "binding parameter (4:VARCHAR) <- [Medio]",
+        "binding parameter (5:BOOLEAN) <- [null]",
+        "binding parameter (6:BOOLEAN) <- [null]"
+      ],
+      "variante": "literal null presente",
+      "corpo": "[]",
+      "sql": [
+        "select a1_0.id,a1_0.adotado,a1_0.especie,a1_0.idade,a1_0.nome,a1_0.porte from animais a1_0 where (? is null or lower(a1_0.especie)=lower(?)) and (? is null or lower(a1_0.porte)=lower(?)) and (? is null or a1_0.adotado=?)"
+      ],
+      "sinais": [],
+      "status": 200,
+      "query": "?especie=null&porte=Medio"
+    },
+    {
+      "vinculos": [],
+      "variante": "booleano inválido",
+      "corpo": "{\"timestamp\":\"2026-12-11T14:04:29.738Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais/filtro\"}",
+      "sql": [],
+      "sinais": [],
+      "status": 400,
+      "query": "?especie=Cachorro&porte=Medio&adotado=incerto"
+    }
+  ],
+  "controleSql": {
+    "comparacao": "($1 IS NULL OR lower($1) = lower(texto))",
+    "byteaExit": 1,
+    "varcharNulo": "true",
+    "byteaNulo": "SQLSTATE 42883: function lower(bytea) does not exist"
+  },
+  "dados": [
+    {
+      "caso": "INV-ADO-001",
+      "etapa": "antes",
+      "linhas": [
+        {
+          "id": 1,
+          "nome": "QA A",
+          "especie": "Cachorro",
+          "idade": 2,
+          "porte": "Medio",
+          "adotado": true
+        },
+        {
+          "id": 2,
+          "nome": "QA B",
+          "especie": "Gato",
+          "idade": 2,
+          "porte": "Pequeno",
+          "adotado": false
+        }
+      ]
+    },
+    {
+      "caso": "INV-ADO-001",
+      "etapa": "depois",
+      "linhas": [
+        {
+          "id": 1,
+          "nome": "QA A",
+          "especie": "Cachorro",
+          "idade": 2,
+          "porte": "Medio",
+          "adotado": true
+        },
+        {
+          "id": 2,
+          "nome": "QA B",
+          "especie": "Gato",
+          "idade": 2,
+          "porte": "Pequeno",
+          "adotado": false
+        }
+      ]
+    }
+  ],
+  "limpeza": "Container e PID ausentes",
+  "cadeiaJars": [
+    "PostgreSQLDialect.contributeTypes registra ObjectNullAsBinaryTypeJdbcType para JavaObjectType",
+    "ObjectNullAsBinaryTypeJdbcType$1.doBindNull invoca PreparedStatement.setNull com -3 (Types.VARBINARY)",
+    "PgPreparedStatement.setNull para -3 encaminha ao ParameterList o OID 17 (BYTEA)"
+  ]
+}

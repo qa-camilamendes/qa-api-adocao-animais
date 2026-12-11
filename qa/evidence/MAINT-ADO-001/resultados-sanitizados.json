@@ -1,0 +1,236 @@
+{
+  "id": "MAINT-ADO-001",
+  "parecer": "GO",
+  "baseline": "a03a81ade30ef3201bb24060185139e187a04e46",
+  "pomAntes": "9529f7ad737e487a7af8ed21cb9f31ac0d3407dd0f089d961cef4176ce13645d",
+  "pomDepois": "13b1a03681c576ee8d4a11daf1a4b6198c6c2c1c59924e16ee80b4d25bdb4ac4",
+  "arvoreAntesDepoisSha256": "2db08ad5a78e5c38d21a28d29415450f8c968ae79654b969bcd855fa4b1440d7",
+  "dependenciasSelecionadas": [
+    "org.postgresql:postgresql:jar:42.7.13:runtime",
+    "org.hibernate.orm:hibernate-core:jar:7.4.5.Final:compile",
+    "net.bytebuddy:byte-buddy:jar:1.18.11:runtime",
+    "org.mockito:mockito-core:jar:5.23.0:test",
+    "net.bytebuddy:byte-buddy-agent:jar:1.18.11:test",
+    "org.mockito:mockito-junit-jupiter:jar:5.23.0:test"
+  ],
+  "plugins": [
+    {
+      "plugin": "maven-compiler-plugin",
+      "versao": "3.15.0"
+    },
+    {
+      "plugin": "maven-surefire-plugin",
+      "versao": "3.5.6"
+    },
+    {
+      "plugin": "spring-boot-maven-plugin",
+      "versao": "4.1.1"
+    }
+  ],
+  "driver": {
+    "versao": "42.7.13",
+    "escopo": "runtime"
+  },
+  "renomeacao": {
+    "permanente": "src/test/java/br/unipar/backend/apiadocaoanimais/AnimalFiltrosIntegrationTest.java",
+    "historico": "src/test/java/br/unipar/backend/apiadocaoanimais/FiltrosRedTest.java",
+    "shaHistorico": "db385d7db9f83f29dda7e16f3986aeabdd06f570b7ff06883769269b02afaeea",
+    "shaNormalizadoEmMemoria": "db385d7db9f83f29dda7e16f3986aeabdd06f570b7ff06883769269b02afaeea",
+    "ocorrenciasAlteradas": 1,
+    "shaPermanente": "9cc9d6cedb62c174761b18796354b5dc8b296a7457551103ee718a432084b805"
+  },
+  "execucoes": [
+    {
+      "etapa": "baseline",
+      "sessao": "sessao-12",
+      "bind": "127.0.0.1:porta-18",
+      "exit": 0,
+      "duracao": null,
+      "aprovados": 17,
+      "variantesVerificadas": 16,
+      "sqlstate42883": 0,
+      "duplicidadePostgres": 1,
+      "attachDinamico": 3,
+      "cds": 1,
+      "openInView": 2,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "etapa": "postgres",
+      "sessao": "sessao-13",
+      "bind": "127.0.0.1:porta-19",
+      "exit": 0,
+      "duracao": null,
+      "aprovados": 17,
+      "variantesVerificadas": 16,
+      "sqlstate42883": 0,
+      "duplicidadePostgres": 0,
+      "attachDinamico": 3,
+      "cds": 1,
+      "openInView": 2,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "etapa": "mockito",
+      "sessao": "sessao-14",
+      "bind": "127.0.0.1:porta-20",
+      "exit": 0,
+      "duracao": null,
+      "aprovados": 17,
+      "variantesVerificadas": 16,
+      "sqlstate42883": 0,
+      "duplicidadePostgres": 0,
+      "attachDinamico": 3,
+      "cds": 0,
+      "openInView": 2,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "etapa": "agent",
+      "sessao": "sessao-15",
+      "bind": "127.0.0.1:porta-21",
+      "exit": 0,
+      "duracao": null,
+      "aprovados": 17,
+      "variantesVerificadas": 16,
+      "sqlstate42883": 0,
+      "duplicidadePostgres": 0,
+      "attachDinamico": 0,
+      "cds": 1,
+      "openInView": 2,
+      "suites": [
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "FiltrosRedTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "etapa": "final",
+      "sessao": "sessao-16",
+      "bind": "127.0.0.1:porta-22",
+      "exit": 0,
+      "duracao": null,
+      "aprovados": 17,
+      "variantesVerificadas": 16,
+      "sqlstate42883": 0,
+      "duplicidadePostgres": null,
+      "attachDinamico": null,
+      "cds": null,
+      "openInView": null,
+      "suites": [
+        {
+          "class": "AnimalFiltrosIntegrationTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "ApiAdocaoAnimaisApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  ],
+  "guardiaoDireto": [
+    {
+      "classe": "ApiAdocaoAnimaisApplicationTests",
+      "motivo": "effective schema mode",
+      "poolIniciado": false,
+      "exit": 1
+    },
+    {
+      "classe": "AnimalFiltrosIntegrationTest",
+      "motivo": "effective schema mode",
+      "poolIniciado": false,
+      "exit": 1
+    }
+  ],
+  "builds": [
+    {
+      "numero": 1,
+      "exit": 0,
+      "duracao": "32.441 s",
+      "sha256": "30bf453a13e7073fcfb05672cbf6f1611ce97ae111f3d2511171130c00aac0ca"
+    },
+    {
+      "numero": 2,
+      "exit": 0,
+      "duracao": "7.880 s",
+      "sha256": "30bf453a13e7073fcfb05672cbf6f1611ce97ae111f3d2511171130c00aac0ca"
+    }
+  ],
+  "smoke": {
+    "binding": "127.0.0.1:porta-23",
+    "idsFalse": [
+      1
+    ],
+    "filtroTrue": 200,
+    "prontidao": 200,
+    "idsTrue": [],
+    "post": 200,
+    "get": 200,
+    "filtroFalse": 200,
+    "postgres": "17.11",
+    "linhaConfirmada": true
+  }
+}

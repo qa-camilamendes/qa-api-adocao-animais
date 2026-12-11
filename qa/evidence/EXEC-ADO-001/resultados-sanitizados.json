@@ -1,0 +1,3333 @@
+{
+  "baseline": "a03a81ade30ef3201bb24060185139e187a04e46",
+  "rodada": {
+    "ambiente": {
+      "jarSha256": "B3ECD76C7D692C5096BF03AA937DEB5B83B45E39358465CB8A7A00389589727C",
+      "binding": "127.0.0.1:porta-1",
+      "container": "qa-ado-exec-sessao-1",
+      "provaTCP": "qa_ado_exec_sessao-1|test_ado_sessao-1|public|17.11|en_US.utf8|en_US.utf8|UTF8",
+      "boot": "4.1.1",
+      "jdk": "21.0.11",
+      "cache": "exclusivo preservado",
+      "armazenamento": "tmpfs"
+    },
+    "instancias": [
+      {
+        "port": "porta-2",
+        "ddl": "create",
+        "profile": "qa"
+      },
+      {
+        "port": "porta-3",
+        "ddl": "validate",
+        "profile": "qa"
+      }
+    ],
+    "http": [
+      {
+        "caso": "PRONTIDAO",
+        "metodo": "GET",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      },
+      {
+        "caso": "CT-ADO-004",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":1,\"nome\":\"Bento\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-004",
+        "metodo": "GET",
+        "rota": "/animais/1",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":1,\"nome\":\"Bento\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-009",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA original\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":2,\"nome\":\"QA original\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-009",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA controle\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":3,\"nome\":\"QA controle\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-009",
+        "metodo": "PUT",
+        "rota": "/animais/2",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"id\":3,\"porte\":\"Pequeno\",\"nome\":\"QA remarcado\",\"especie\":\"Gato\",\"adotado\":true,\"idade\":4}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":2,\"nome\":\"QA remarcado\",\"especie\":\"Gato\",\"idade\":4,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-009",
+        "metodo": "GET",
+        "rota": "/animais/2",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":2,\"nome\":\"QA remarcado\",\"especie\":\"Gato\",\"idade\":4,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":4,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA controle\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":5,\"nome\":\"QA controle\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "DELETE",
+        "rota": "/animais/4",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 204,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "DELETE",
+        "rota": "/animais/4",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "DELETE",
+        "rota": "/animais/9223372036854775807",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-014",
+        "metodo": "GET",
+        "rota": "/animais/4",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":6,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":7,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":8,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":9,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":10,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":11,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":12,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":13,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:05.486Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "GET",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":14,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":15,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":16,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":17,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":18,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":19,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":20,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":21,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-001",
+        "metodo": "GET",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[{\"id\":14,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true},{\"id\":15,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false},{\"id\":16,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true},{\"id\":17,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false},{\"id\":18,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true},{\"id\":19,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false},{\"id\":20,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true},{\"id\":21,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}]"
+      },
+      {
+        "caso": "CT-ADO-002",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":22,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-002",
+        "metodo": "GET",
+        "rota": "/animais/22",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":22,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-002",
+        "metodo": "GET",
+        "rota": "/animais/9223372036854775807",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-005",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA controle\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":23,\"nome\":\"QA controle\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-005",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"id\":23,\"porte\":\"Medio\",\"nome\":\"QA novo\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":24,\"nome\":\"QA novo\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-010",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":25,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-010",
+        "metodo": "PUT",
+        "rota": "/animais/9223372036854775807",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA ausente\",\"adotado\":false,\"idade\":2}",
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":26,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":27,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":28,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":29,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":30,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":31,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":32,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":33,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Inexistente",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:08.261Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-021",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA persistência\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":34,\"nome\":\"QA persistência\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-021",
+        "metodo": "GET",
+        "rota": "/animais/34",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":34,\"nome\":\"QA persistência\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":35,\"nome\":null,\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":null,\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":36,\"nome\":null,\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":37,\"nome\":\"\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":38,\"nome\":\"Bento QA\",\"especie\":null,\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":null,\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":39,\"nome\":\"Bento QA\",\"especie\":null,\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":40,\"nome\":\"Bento QA\",\"especie\":\"\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":41,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":null,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":null}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":42,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":null,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":\"\"}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":43,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":null,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":44,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":null,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":45,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":46,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":47,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":null}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":null,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":48,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":null}"
+      },
+      {
+        "caso": "CT-ADO-006",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":\"\",\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":49,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":null}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":\"texto\"}",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:37.945Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":{\"x\":1}}",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:38.277Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":\"incerto\",\"idade\":2}",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:38.532Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":-2147483648}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":50,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":-2147483648,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2147483647}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":51,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2147483647,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":-2147483649}",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:39.151Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2147483648}",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:39.362Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-007",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":-1}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":52,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":-1,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":53,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "PUT",
+        "rota": "/animais/53",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"nome\":\"QA alterado\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":53,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "GET",
+        "rota": "/animais/53",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":53,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":54,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "PUT",
+        "rota": "/animais/54",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":null,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":54,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "GET",
+        "rota": "/animais/54",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":54,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":null,\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":55,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "PUT",
+        "rota": "/animais/55",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":55,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-011",
+        "metodo": "GET",
+        "rota": "/animais/55",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":55,\"nome\":\"QA alterado\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-012",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":56,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-012",
+        "metodo": "PUT",
+        "rota": "/animais/56",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"nome\":",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:41.294Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais/56\"}"
+      },
+      {
+        "caso": "CT-ADO-012",
+        "metodo": "GET",
+        "rota": "/animais/56",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":56,\"nome\":\"Bento QA\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":57,\"nome\":\"QA Cachorro\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cão\",\"porte\":\"Medio\",\"nome\":\"QA Cão\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":58,\"nome\":\"QA Cão\",\"especie\":\"Cão\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cao\",\"porte\":\"Medio\",\"nome\":\"QA Cao\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":59,\"nome\":\"QA Cao\",\"especie\":\"Cao\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\" Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA  Cachorro\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":60,\"nome\":\"QA  Cachorro\",\"especie\":\" Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro \",\"porte\":\"Medio\",\"nome\":\"QA Cachorro \",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":61,\"nome\":\"QA Cachorro \",\"especie\":\"Cachorro \",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.287Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=cachorro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.323Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=CACHORRO",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.362Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=CaChOrRo",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.401Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=C%C3%A3o",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.450Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=cao",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.496Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=%20Cachorro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.537Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-018",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro%20",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:42.576Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":62,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":63,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":64,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":65,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":66,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":67,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":68,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":69,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"\",\"porte\":\"Medio\",\"nome\":\"QA espécie vazia\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":70,\"nome\":\"QA espécie vazia\",\"especie\":\"\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"\",\"nome\":\"QA porte vazio\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":71,\"nome\":\"QA porte vazio\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "GET",
+        "rota": "/animais/filtro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:43.201Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:43.235Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[{\"id\":71,\"nome\":\"QA porte vazio\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"\",\"adotado\":false}]"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&especie=Gato",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:43.328Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-019",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=Medio&porte=Pequeno",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":72,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":73,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":74,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":75,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":76,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":77,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":78,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":79,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"porte\":\"Medio\",\"nome\":\"QA adotado nulo\",\"especie\":\"Cachorro\",\"adotado\":null,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":80,\"nome\":\"QA adotado nulo\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":null}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:43.934Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:43.973Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=TRUE",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.009Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=1",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.056Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=0",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.092Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=yes",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.143Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=no",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.176Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=incerto",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.209Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-020",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.258Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-003",
+        "metodo": "GET",
+        "rota": "/animais/abc",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.516Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais/abc\"}"
+      },
+      {
+        "caso": "CT-ADO-003",
+        "metodo": "GET",
+        "rota": "/animais/-1",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 404,
+        "tipo": "",
+        "corpo": ""
+      },
+      {
+        "caso": "CT-ADO-003",
+        "metodo": "GET",
+        "rota": "/animais/9223372036854775808",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.572Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais/9223372036854775808\"}"
+      },
+      {
+        "caso": "CT-ADO-022",
+        "metodo": "PATCH",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"Bento QA\",\"adotado\":false,\"idade\":2}",
+        "http": 405,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.800Z\",\"status\":405,\"error\":\"Method Not Allowed\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-022",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "text/plain",
+        "corpoEnviado": "texto simples",
+        "http": 415,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.819Z\",\"status\":415,\"error\":\"Unsupported Media Type\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-022",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"nome\":",
+        "http": 400,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:56:44.846Z\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/animais\"}"
+      },
+      {
+        "caso": "CT-ADO-022",
+        "metodo": "GET",
+        "rota": "/animais",
+        "aceita": "application/xml",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 406,
+        "tipo": "",
+        "corpo": ""
+      }
+    ],
+    "persistencia": [
+      {
+        "caso": "CT-ADO-004",
+        "etapa": "após POST",
+        "linhas": [
+          {
+            "id": 1,
+            "nome": "Bento",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-009",
+        "etapa": "após PUT",
+        "linhas": [
+          {
+            "id": 2,
+            "nome": "QA remarcado",
+            "especie": "Gato",
+            "idade": 4,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 3,
+            "nome": "QA controle",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-014",
+        "etapa": "após DELETE",
+        "linhas": [
+          {
+            "id": 5,
+            "nome": "QA controle",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-016",
+        "etapa": "massa A–H antes dos filtros",
+        "linhas": [
+          {
+            "id": 6,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 7,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 8,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 9,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 10,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 11,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 12,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 13,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-001",
+        "etapa": "listagem cheia",
+        "linhas": [
+          {
+            "id": 14,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 15,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 16,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 17,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 18,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 19,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 20,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 21,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-002",
+        "etapa": "após GET",
+        "linhas": [
+          {
+            "id": 22,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-005",
+        "etapa": "após POST com ID",
+        "linhas": [
+          {
+            "id": 23,
+            "nome": "QA controle",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 24,
+            "nome": "QA novo",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-010",
+        "etapa": "após PUT ausente",
+        "linhas": [
+          {
+            "id": 25,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-017",
+        "etapa": "massa para filtro sem resultado",
+        "linhas": [
+          {
+            "id": 26,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 27,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 28,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 29,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 30,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 31,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 32,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 33,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-021",
+        "etapa": "antes do reinício",
+        "linhas": [
+          {
+            "id": 34,
+            "nome": "QA persistência",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-021",
+        "etapa": "após reinício",
+        "linhas": [
+          {
+            "id": 34,
+            "nome": "QA persistência",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "nome omitido",
+        "linhas": [
+          {
+            "id": 35,
+            "nome": null,
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "nome nulo",
+        "linhas": [
+          {
+            "id": 36,
+            "nome": null,
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "nome vazio",
+        "linhas": [
+          {
+            "id": 37,
+            "nome": "",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "especie omitido",
+        "linhas": [
+          {
+            "id": 38,
+            "nome": "Bento QA",
+            "especie": null,
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "especie nulo",
+        "linhas": [
+          {
+            "id": 39,
+            "nome": "Bento QA",
+            "especie": null,
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "especie vazio",
+        "linhas": [
+          {
+            "id": 40,
+            "nome": "Bento QA",
+            "especie": "",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "idade omitido",
+        "linhas": [
+          {
+            "id": 41,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": null,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "idade nulo",
+        "linhas": [
+          {
+            "id": 42,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": null,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "idade vazio",
+        "linhas": [
+          {
+            "id": 43,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": null,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "porte omitido",
+        "linhas": [
+          {
+            "id": 44,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": null,
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "porte nulo",
+        "linhas": [
+          {
+            "id": 45,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": null,
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "porte vazio",
+        "linhas": [
+          {
+            "id": 46,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "adotado omitido",
+        "linhas": [
+          {
+            "id": 47,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": null
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "adotado nulo",
+        "linhas": [
+          {
+            "id": 48,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": null
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-006",
+        "etapa": "adotado vazio",
+        "linhas": [
+          {
+            "id": 49,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": null
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "texto",
+        "linhas": []
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "objeto",
+        "linhas": []
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "tipo incompatível",
+        "linhas": []
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "Integer mínimo",
+        "linhas": [
+          {
+            "id": 50,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": -2147483648,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "Integer máximo",
+        "linhas": [
+          {
+            "id": 51,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2147483647,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "abaixo de Integer",
+        "linhas": []
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "acima de Integer",
+        "linhas": []
+      },
+      {
+        "caso": "CT-ADO-007",
+        "etapa": "negativa",
+        "linhas": [
+          {
+            "id": 52,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": -1,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "antes: omitido",
+        "linhas": [
+          {
+            "id": 53,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "depois: omitido",
+        "linhas": [
+          {
+            "id": 53,
+            "nome": "QA alterado",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": null,
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "antes: nulo",
+        "linhas": [
+          {
+            "id": 54,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "depois: nulo",
+        "linhas": [
+          {
+            "id": 54,
+            "nome": "QA alterado",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": null,
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "antes: adotado true",
+        "linhas": [
+          {
+            "id": 55,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-011",
+        "etapa": "depois: adotado true",
+        "linhas": [
+          {
+            "id": 55,
+            "nome": "QA alterado",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-012",
+        "etapa": "antes de PUT malformado",
+        "linhas": [
+          {
+            "id": 56,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-012",
+        "etapa": "depois de PUT malformado",
+        "linhas": [
+          {
+            "id": 56,
+            "nome": "Bento QA",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-018",
+        "etapa": "massa de caixa, acento e espaço",
+        "linhas": [
+          {
+            "id": 57,
+            "nome": "QA Cachorro",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 58,
+            "nome": "QA Cão",
+            "especie": "Cão",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 59,
+            "nome": "QA Cao",
+            "especie": "Cao",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 60,
+            "nome": "QA  Cachorro",
+            "especie": " Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 61,
+            "nome": "QA Cachorro ",
+            "especie": "Cachorro ",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-019",
+        "etapa": "massa para vazio e repetição",
+        "linhas": [
+          {
+            "id": 62,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 63,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 64,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 65,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 66,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 67,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 68,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 69,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 70,
+            "nome": "QA espécie vazia",
+            "especie": "",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 71,
+            "nome": "QA porte vazio",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-020",
+        "etapa": "massa para booleanos",
+        "linhas": [
+          {
+            "id": 72,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 73,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 74,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 75,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 76,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 77,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 78,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 79,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 80,
+            "nome": "QA adotado nulo",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": null
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-022",
+        "etapa": "após variantes de contrato HTTP",
+        "linhas": []
+      }
+    ],
+    "casos": [
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 1.057736,
+        "caso": "CT-ADO-004",
+        "classe": "F",
+        "req": "REQ-ADO-002",
+        "status": "PASS"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.5303509,
+        "caso": "CT-ADO-009",
+        "classe": "F",
+        "req": "REQ-ADO-003",
+        "status": "PASS"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.6108696,
+        "caso": "CT-ADO-014",
+        "classe": "F",
+        "req": "REQ-ADO-004",
+        "status": "PASS"
+      },
+      {
+        "nota": "ORACULO: Filtro  não retornou lista JSON 200.",
+        "segundos": 1.0106165999999999,
+        "caso": "CT-ADO-016",
+        "classe": "F",
+        "req": "REQ-ADO-005",
+        "status": "FAIL"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.8097276999999999,
+        "caso": "CT-ADO-001",
+        "classe": "F",
+        "req": "REQ-ADO-001",
+        "status": "PASS"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.3830059,
+        "caso": "CT-ADO-002",
+        "classe": "F",
+        "req": "REQ-ADO-001",
+        "status": "PASS"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.4334038,
+        "caso": "CT-ADO-005",
+        "classe": "F",
+        "req": "REQ-ADO-002",
+        "status": "PASS"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 0.48894119999999996,
+        "caso": "CT-ADO-010",
+        "classe": "F",
+        "req": "REQ-ADO-003",
+        "status": "PASS"
+      },
+      {
+        "nota": "ORACULO: Filtro ?especie=Inexistente não retornou lista JSON 200.",
+        "segundos": 0.5596161,
+        "caso": "CT-ADO-017",
+        "classe": "F",
+        "req": "REQ-ADO-005",
+        "status": "FAIL"
+      },
+      {
+        "nota": "Oráculo integral confirmado.",
+        "segundos": 24.0960817,
+        "caso": "CT-ADO-021",
+        "classe": "F",
+        "req": "REQ-ADO-006",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 5.1065018,
+        "caso": "CT-ADO-006",
+        "classe": "C",
+        "req": "REQ-ADO-002",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 2.1755641,
+        "caso": "CT-ADO-007",
+        "classe": "C",
+        "req": "REQ-ADO-002",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 1.2834681,
+        "caso": "CT-ADO-011",
+        "classe": "C",
+        "req": "REQ-ADO-003",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 0.4275265,
+        "caso": "CT-ADO-012",
+        "classe": "C",
+        "req": "REQ-ADO-003",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 1.1853038,
+        "caso": "CT-ADO-018",
+        "classe": "C",
+        "req": "REQ-ADO-005",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 0.7641701,
+        "caso": "CT-ADO-019",
+        "classe": "C",
+        "req": "REQ-ADO-005",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 0.9045287999999999,
+        "caso": "CT-ADO-020",
+        "classe": "C",
+        "req": "REQ-ADO-005",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 0.3033199,
+        "caso": "CT-ADO-003",
+        "classe": "C",
+        "req": "REQ-ADO-001",
+        "status": "PASS"
+      },
+      {
+        "nota": "Caracterização registrada; PASS indica coleta concluída, sem aprovação de requisito.",
+        "segundos": 0.4217572,
+        "caso": "CT-ADO-022",
+        "classe": "C",
+        "req": "REQ-ADO-002",
+        "status": "PASS"
+      },
+      {
+        "nota": "Regras de idade, campos obrigatórios e domínios indefinidas.",
+        "segundos": 0,
+        "caso": "CT-ADO-008",
+        "classe": "B",
+        "req": "REQ-ADO-002",
+        "status": "BLOCKED"
+      },
+      {
+        "nota": "Transições de adotado e semântica de atualização pendentes.",
+        "segundos": 0,
+        "caso": "CT-ADO-013",
+        "classe": "B",
+        "req": "REQ-ADO-003",
+        "status": "BLOCKED"
+      },
+      {
+        "nota": "Política de retenção e exclusão concorrente indefinida.",
+        "segundos": 0,
+        "caso": "CT-ADO-015",
+        "classe": "B",
+        "req": "REQ-ADO-004",
+        "status": "BLOCKED"
+      }
+    ],
+    "sinalPostgreSQL": "SQLSTATE 42883: function lower(bytea) does not exist",
+    "limpeza": "Confirmada via docker ps -a e consulta aos PIDs"
+  },
+  "confirmacao": {
+    "ambiente": {
+      "jarSha256": "B3ECD76C7D692C5096BF03AA937DEB5B83B45E39358465CB8A7A00389589727C",
+      "binding": "127.0.0.1:porta-4",
+      "container": "qa-ado-exec-sessao-2",
+      "provaTCP": "qa_ado_exec_sessao-2|test_ado_sessao-2|public|17.11|en_US.utf8|en_US.utf8|UTF8",
+      "boot": "4.1.1",
+      "jdk": "21.0.11",
+      "cache": "exclusivo preservado",
+      "armazenamento": "tmpfs"
+    },
+    "instancias": [
+      {
+        "port": "porta-5",
+        "ddl": "create",
+        "profile": "qa"
+      }
+    ],
+    "http": [
+      {
+        "caso": "PRONTIDAO",
+        "metodo": "GET",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":1,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":2,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":3,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":4,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":5,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":6,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":7,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":8,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:08.991Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.054Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=Medio",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.082Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.107Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.136Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&porte=Medio",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[{\"id\":1,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true},{\"id\":2,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}]"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.207Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.228Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=Medio&adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.249Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=Medio&adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.271Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[{\"id\":1,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}]"
+      },
+      {
+        "caso": "CT-ADO-016",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&porte=Medio&adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[{\"id\":2,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}]"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA A\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":9,\"nome\":\"QA A\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Medio\",\"nome\":\"QA B\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":10,\"nome\":\"QA B\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA C\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":11,\"nome\":\"QA C\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Cachorro\",\"porte\":\"Pequeno\",\"nome\":\"QA D\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":12,\"nome\":\"QA D\",\"especie\":\"Cachorro\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA E\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":13,\"nome\":\"QA E\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Medio\",\"nome\":\"QA F\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":14,\"nome\":\"QA F\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Medio\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA G\",\"adotado\":true,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":15,\"nome\":\"QA G\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":true}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "POST",
+        "rota": "/animais",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": "{\"especie\":\"Gato\",\"porte\":\"Pequeno\",\"nome\":\"QA H\",\"adotado\":false,\"idade\":2}",
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "{\"id\":16,\"nome\":\"QA H\",\"especie\":\"Gato\",\"idade\":2,\"porte\":\"Pequeno\",\"adotado\":false}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Inexistente",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.764Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "GET",
+        "rota": "/animais/filtro?porte=Inexistente",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 500,
+        "tipo": "application/json",
+        "corpo": "{\"timestamp\":\"2026-12-11T13:58:09.780Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/animais/filtro\"}"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Inexistente&porte=Medio&adotado=false",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      },
+      {
+        "caso": "CT-ADO-017",
+        "metodo": "GET",
+        "rota": "/animais/filtro?especie=Cachorro&porte=Inexistente&adotado=true",
+        "aceita": "application/json",
+        "tipoEnviado": "application/json",
+        "corpoEnviado": null,
+        "http": 200,
+        "tipo": "application/json",
+        "corpo": "[]"
+      }
+    ],
+    "persistencia": [
+      {
+        "caso": "CT-ADO-016",
+        "etapa": "massa A–H antes dos filtros",
+        "linhas": [
+          {
+            "id": 1,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 2,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 3,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 4,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 5,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 6,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 7,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 8,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-016",
+        "etapa": "após filtros",
+        "linhas": [
+          {
+            "id": 1,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 2,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 3,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 4,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 5,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 6,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 7,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 8,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      },
+      {
+        "caso": "CT-ADO-017",
+        "etapa": "massa para filtro sem resultado",
+        "linhas": [
+          {
+            "id": 9,
+            "nome": "QA A",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 10,
+            "nome": "QA B",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 11,
+            "nome": "QA C",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 12,
+            "nome": "QA D",
+            "especie": "Cachorro",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          },
+          {
+            "id": 13,
+            "nome": "QA E",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": true
+          },
+          {
+            "id": 14,
+            "nome": "QA F",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Medio",
+            "adotado": false
+          },
+          {
+            "id": 15,
+            "nome": "QA G",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": true
+          },
+          {
+            "id": 16,
+            "nome": "QA H",
+            "especie": "Gato",
+            "idade": 2,
+            "porte": "Pequeno",
+            "adotado": false
+          }
+        ]
+      }
+    ],
+    "casos": [
+      {
+        "nota": "ORACULO: [] HTTP 500; [?especie=Cachorro] HTTP 500; [?porte=Medio] HTTP 500; [?adotado=true] HTTP 500; [?adotado=false] HTTP 500; [?especie=Cachorro&adotado=true] HTTP 500; [?especie=Cachorro&adotado=false] HTTP 500; [?porte=Medio&adotado=true] HTTP 500; [?porte=Medio&adotado=false] HTTP 500",
+        "segundos": 1.1430186,
+        "caso": "CT-ADO-016",
+        "classe": "F",
+        "req": "REQ-ADO-005",
+        "status": "FAIL"
+      },
+      {
+        "nota": "ORACULO: [?especie=Inexistente] HTTP 500; [?porte=Inexistente] HTTP 500",
+        "segundos": 0.40521759999999996,
+        "caso": "CT-ADO-017",
+        "classe": "F",
+        "req": "REQ-ADO-005",
+        "status": "FAIL"
+      }
+    ],
+    "sinalPostgreSQL": "SQLSTATE 42883: function lower(bytea) does not exist",
+    "limpeza": "Confirmada via docker ps -a e consulta aos PIDs"
+  },
+  "comparacoesConjuntos": [
+    {
+      "query": "?especie=Cachorro&porte=Medio",
+      "caso": "CT-ADO-016",
+      "observados": [
+        1,
+        2
+      ],
+      "esperados": [
+        1,
+        2
+      ]
+    },
+    {
+      "query": "?especie=Cachorro&porte=Medio&adotado=true",
+      "caso": "CT-ADO-016",
+      "observados": [
+        1
+      ],
+      "esperados": [
+        1
+      ]
+    },
+    {
+      "query": "?especie=Cachorro&porte=Medio&adotado=false",
+      "caso": "CT-ADO-016",
+      "observados": [
+        2
+      ],
+      "esperados": [
+        2
+      ]
+    },
+    {
+      "query": "?especie=Inexistente&porte=Medio&adotado=false",
+      "caso": "CT-ADO-017",
+      "observados": [],
+      "esperados": []
+    },
+    {
+      "query": "?especie=Cachorro&porte=Inexistente&adotado=true",
+      "caso": "CT-ADO-017",
+      "observados": [],
+      "esperados": []
+    }
+  ]
+}
